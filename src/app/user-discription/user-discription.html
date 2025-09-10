@@ -1,0 +1,96 @@
+<div *ngIf="user$ | async as user" class="p-6 max-w-4xl mx-auto">
+  <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6">
+    <div class="flex items-center gap-6">
+      <img
+        [src]="user.image"
+        alt="profile"
+        class="w-28 h-28 rounded-full border-4 border-indigo-500 shadow"
+      />
+      <div>
+        <h2 class="text-2xl font-bold">
+          {{ user.firstName }} {{ user.lastName }}
+          <span class="text-sm text-gray-500">(@{{ user.username }})</span>
+        </h2>
+        <p class="text-sm text-gray-600 mt-1">{{ user.role | titlecase }}</p>
+        <p class="text-sm text-gray-600 mt-2">
+          {{ user.email }} • {{ user.phone }}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-semibold text-gray-700">Personal</h3>
+        <ul class="mt-2 text-sm text-gray-600 space-y-1">
+          <li><strong>Birth Date:</strong> {{ user.birthDate }}</li>
+          <li *ngIf="user.age"><strong>Age:</strong> {{ user.age }}</li>
+          <li *ngIf="user.gender">
+            <strong>Gender:</strong> {{ user.gender }}
+          </li>
+          <li *ngIf="user.bloodGroup">
+            <strong>Blood Group:</strong> {{ user.bloodGroup }}
+          </li>
+          <li *ngIf="user.height">
+            <strong>Height:</strong> {{ user.height }}
+          </li>
+          <li *ngIf="user.weight">
+            <strong>Weight:</strong> {{ user.weight }}
+          </li>
+          <li *ngIf="user.eyeColor">
+            <strong>Eye Color:</strong> {{ user.eyeColor }}
+          </li>
+          <li *ngIf="user.hair">
+            <strong>Hair:</strong> {{ user.hair.type }} / {{ user.hair.color }}
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-gray-700">Contact & Location</h3>
+        <div class="mt-2 text-sm text-gray-600 space-y-1">
+          <div *ngIf="user.address">
+            <div>
+              {{ user.address.address }}, {{ user.address.city }},
+              {{ user.address.state }} {{ user.address.postalCode }}
+            </div>
+            <div>Country: {{ user.address.country }}</div>
+          </div>
+          <div *ngIf="user.ip"><strong>IP:</strong> {{ user.ip }}</div>
+          <div *ngIf="user.macAddress">
+            <strong>MAC:</strong> {{ user.macAddress }}
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-gray-700 mt-4">Company</h3>
+        <div class="mt-2 text-sm text-gray-600">
+          <div *ngIf="user.company">
+            <div>{{ user.company.name }} — {{ user.company.title }}</div>
+            <div>{{ user.company.department }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <h3 class="font-semibold text-gray-700">Bank</h3>
+      <div class="mt-2 text-sm text-gray-600" *ngIf="user.bank">
+        <div>
+          Card Type: {{ user.bank.cardType }} • Expires:
+          {{ user.bank.cardExpire }}
+        </div>
+        <div>IBAN: {{ user.bank.iban }}</div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex justify-between items-center">
+      <a routerLink="/" class="px-4 py-2 rounded bg-gray-200 hover:bg-gray-300"
+        >← Back</a
+      >
+      <a
+        [href]="'mailto:' + user.email"
+        class="px-4 py-2 rounded bg-indigo-600 text-white hover:bg-indigo-700"
+        >Contact</a
+      >
+    </div>
+  </div>
+</div>
